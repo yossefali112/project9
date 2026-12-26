@@ -94,7 +94,6 @@ nextBtn.addEventListener("click", function () {
 
 prevBtn.addEventListener("click", function () {
   const cardWidth = cards[0].offsetWidth;
-
   index--;
   if (index < 0) index = 0;
 
