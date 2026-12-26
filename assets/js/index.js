@@ -4,8 +4,10 @@ const darkBtn = document.getElementById("theme-toggle-button")
 const links = document.querySelectorAll("nav a");
 let filterBtn = document.querySelectorAll(".portfolio-filter")
 let portfolioItem  = document.querySelectorAll(".portfolio-item")
+const track = document.getElementById("testimonials-carousel");
+const cards = document.querySelectorAll(".testimonial-card");
+const nextBtn = document.getElementById("next-testimonial");
 
-console.log(filterBtn.length , portfolioItem.length);
 
 
 
@@ -56,21 +58,31 @@ window.addEventListener("scroll", function () {
 
 
 
+
 for (let i = 0; i < filterBtn.length; i++) {
-   let btn = filterBtn[i];
+  const btn = filterBtn[i];
 
-btn.addEventListener("click", function () {for (let j = 0; j < portfolioItem.length; j++) {
+  btn.addEventListener("click", function () {
     const filter = btn.dataset.filter;
-  
-    if (filterBtn === "all" || item.dataset.category === filter) {
-      item.style.display = "";
-    } else {
-      item.style.display = "none";
-    }
-  }
-  ;
 
-    
-})
-    
+    for (let j = 0; j < portfolioItem.length; j++) {
+      const item = portfolioItem[j];
+
+      if (filter === "all" || item.dataset.category === filter) {
+        item.style.display = "";
+      } else {
+        item.style.display = "none";
+      }
+    }
+  });
 }
+
+let index = 0;
+nextBtn.addEventListener("click", function () {
+    const cardWidth = cards[0].offsetWidth;
+    index++;
+    track.style.transform = "translateX(-" + (index * cardWidth) + "px)";
+  });
+  
+  console.log(document.getElementById("testimonials-carousel").scrollWidth);
+console.log(document.getElementById("testimonials-carousel").parentElement.clientWidth);
