@@ -60,9 +60,9 @@ for (let i = 0; i < filterBtn.length; i++) {
    let btn = filterBtn[i];
 
 btn.addEventListener("click", function () {for (let j = 0; j < portfolioItem.length; j++) {
-    const item = portfolioItem[j];
+    const filter = btn.dataset.filter;
   
-    if (filterBtn === "all" || item.dataset.category === filterBtn) {
+    if (filterBtn === "all" || item.dataset.category === filter) {
       item.style.display = "";
     } else {
       item.style.display = "none";
