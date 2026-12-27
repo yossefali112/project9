@@ -95,7 +95,7 @@ nextBtn.addEventListener("click", function () {
   index++;
   if (index > maxIndex) index = maxIndex;
 
-  track.style.transform = "translateX(-" + (index * cardWidth) + "px)";
+  track.style.transform = "translateX(" + (index * cardWidth) + "px)";
 });
 
 prevBtn.addEventListener("click", function () {
@@ -103,7 +103,7 @@ prevBtn.addEventListener("click", function () {
   index--;
   if (index < 0) index = 0;
 
-  track.style.transform = "translateX(-" + (index * cardWidth) + "px)";
+  track.style.transform = "translateX(" + (index * cardWidth) + "px)";
 });
 
 
@@ -169,7 +169,7 @@ function move() {
   if (box > maxIndex) box = maxIndex;
   if (box < 0) box = 0;
 
-  track.style.transform = "translateX(-" + (box * cardWidth) + "px)";
+  track.style.transform = "translateX(" + (box * cardWidth) + "px)";
   updateDots();
 }
 
